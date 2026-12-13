@@ -39,7 +39,7 @@ const PANEL: Panel = {
     { kind: 'wire', from: [L, 72], to: [L, 63] },
     { kind: 'push', key: 'dump', label: 'DUMP (drop the delay now, rebuild it 2 % slow)', at: [L, 63], d: 9, colour: 'yellow' },
     { kind: 'text', at: [L, 55.5], s: 'DUMP', size: 2.2 },
-    { kind: 'text', at: [R, 72], s: 'REBUILD', size: 2 },
+    { kind: 'text', at: [L + 12, 71], s: 'REBUILD', size: 2 },
     { kind: 'led', label: 'IN', at: [C, 45], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [C, 45], to: [C, 34] },
     { kind: 'push', key: 'insert', label: 'IN (lit: delayed)', at: [C, 34], d: 9, colour: 'red' },

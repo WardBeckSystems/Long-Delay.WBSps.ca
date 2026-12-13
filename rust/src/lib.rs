@@ -209,7 +209,8 @@ impl LongDelay {
         let m = t.ms / 1000.0 * sound_speed(self.temp_c);
         let mut v = json!({
             "insert": self.insert, "sel": self.sel, "ms": t.ms, "level_db": t.level_db, "temp_c": self.temp_c, "dump": false,
-            "samples": (t.ms * self.rate.max(1) as f64 / 1000.0 * 100.0).round() / 100.0,
+            // before the first block (no rate yet) the samples are read at 48 kHz
+            "samples": (t.ms * if self.rate > 0 { self.rate } else { 48_000 } as f64 / 1000.0 * 100.0).round() / 100.0,
             "metres": (m * 100.0).round() / 100.0, "feet": (m * FT * 10.0).round() / 10.0, "rebuild": self.rebuilding(),
         });
         for i in 0..TAPS {

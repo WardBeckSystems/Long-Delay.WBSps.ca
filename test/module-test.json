@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "longdelay", "minModules": 10, "models": ["M423"]}
+  ],
+  "rust": {"crates": ["wbs-m423"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}

@@ -1,0 +1,17 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M423 Long Delay's DSP: up to four taps, each 0 … 60 s, fractional (3rd-order Lagrange), with DUMP.
+# Ward-Beck-Plugin-Core inserts wraps it as the insert "M423" (the Audio Tap's /api/racks, the XTM's wasm).
+# No workspace keys: Plugin-Core takes this crate by git URL, outside any workspace.
+[package]
+name = "wbs-m423"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "M423 Long Delay: 1 … 4 taps 0 … 60 s, fractional (Lagrange 3rd order), distance at a temperature, DUMP and a 2 % rebuild"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = "1"

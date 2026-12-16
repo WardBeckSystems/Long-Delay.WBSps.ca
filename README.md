@@ -1,8 +1,8 @@
 # Long-Delay.WBSps.ca
 
-The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB rack's DLY-1K): up to four taps
+The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB bucket's DLY-1K): up to four taps
 of 0 … 60 s on any flow, read between the samples, with the distance at a temperature and DUMP for a call-in show. A
-rack of ten. New in 2026|59 (DSP audit of 2026-12-13, [issue #128](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/128);
+bucket of ten. New in 2026|59 (DSP audit of 2026-12-13, [issue #128](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/128);
 was DLY-60), numbered in the M42x range.
 
 Purpose on a job: stadium delay towers set in metres or feet, the fractional alignment of two microphones, a programme
@@ -36,7 +36,7 @@ hours on disk. Output flow `<source>.Delayed`.
 |---|---|
 | [rust/src/lib.rs](rust/src/lib.rs) | `wbs-m423`: the Lagrange weights, the DSP (`LongDelay`) and its known-answer tests |
 | [web/M423.ts](web/M423.ts) | the face, as data for the XTM's `src/modules/insert-rack.ts` |
-| [web/index.ts](web/index.ts) | the rack of ten (`LONG_DELAY_FACES`, `LongDelayView`) |
+| [web/index.ts](web/index.ts) | the bucket of ten (`LONG_DELAY_FACES`, `LongDelayView`) |
 | [web/long-delay.css](web/long-delay.css) | the tap picker, fine keys, distance line |
 
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `inserts` wraps the crate as the

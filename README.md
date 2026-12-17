@@ -1,5 +1,11 @@
 # Long-Delay.WBSps.ca
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M423 Long Delay** | FOUR DELAYS OF UP TO 60 SECONDS | [#longdelay](https://xtm.wbsps.ca/#longdelay) | new module | [wbs-m423](https://github.com/WardBeckSystems/Long-Delay.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB bucket's DLY-1K): up to four taps
 of 0 … 60 s on any flow, read between the samples, with the distance at a temperature and DUMP for a call-in show. A
 bucket of ten. New in 2026|59 (DSP audit of 2026-12-13, [issue #128](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/128);
@@ -8,7 +14,31 @@ was DLY-60), numbered in the M42x range.
 Purpose on a job: stadium delay towers set in metres or feet, the fractional alignment of two microphones, a programme
 delay up to 60 s with DUMP.
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M423 Long Delay" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: LONGDELAY in the XTM" width="100%">
+<!-- /made:bucket -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#longdelay](https://xtm.wbsps.ca/#longdelay). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. TURN TIME to set the delay.
+4. PUSH ► to go to the next TAP.
+5. TURN LEVEL up to hear that TAP.
+6. PUSH DUMP to drop the delay at once.
+7. WATCH REBUILD. Dark means the delay is back.
+<!-- /made:use -->
 
 In the XTM, open EFFECTS → LONG DELAY. Push the screw below a module, pick a source at RECEIVER, and turn TIME. The
 delayed sound is the flow `<source>.Delayed`: pick it in the router.
@@ -41,13 +71,205 @@ about 8 min), the REBUILD lamp lit till then. A change of TIME outside a rebuild
 The ring is in memory and only as long as the longest tap (11 MB a channel for a minute at 48 kHz); the CLD keeps the
 hours on disk. Output flow `<source>.Delayed`.
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M423 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M423 | out | `wbs-rack-m423`, named `<source>.Delayed` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m423/ms` is `GetRacksM423Ms` and `SetRacksM423Ms`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M423.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M423",
+  "module": "M423",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "sel": 1,
+    "ms": 100,
+    "level_db": 0,
+    "temp_c": 20,
+    "dump": false,
+    "samples": 4800,
+    "metres": 34.3,
+    "…": "14 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M423","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M423","settings":{"ms":100}}'
+curl -s localhost:8467/api/racks -d '{"id":"M423","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m423/on` | M423 · IN | bool | true, false | – | – | get, set |
+| `racks/m423/insert` | M423 · INSERT | bool | true, false | – | – | get, set |
+| `racks/m423/sel` | M423 · SEL | number | 1 … 4 | – | 1 | get, set |
+| `racks/m423/ms` | M423 · MS | number | 0.1 … 60000 | – | – | get, set |
+| `racks/m423/level_db` | M423 · LEVEL DB | number | −60 … 6 | – | – | get, set |
+| `racks/m423/temp_c` | M423 · TEMP C | number | −20 … 50 | – | – | get, set |
+| `racks/m423/dump` | M423 · DUMP | bool | true, false | – | – | get, set |
+| `racks/m423/samples` | M423 · SAMPLES | number | – | – | – | get, set |
+| `racks/m423/metres` | M423 · METRES | number | – | – | – | get, set |
+| `racks/m423/feet` | M423 · FEET | number | – | – | – | get, set |
+| `racks/m423/rebuild` | M423 · REBUILD | bool | true, false | – | – | get, set |
+| `racks/m423/ms1` | M423 · MS1 | number | – | – | – | get, set |
+| `racks/m423/level1_db` | M423 · LEVEL1 DB | number | – | – | – | get, set |
+| `racks/m423/ms2` | M423 · MS2 | number | – | – | – | get, set |
+| `racks/m423/level2_db` | M423 · LEVEL2 DB | number | – | – | – | get, set |
+| `racks/m423/ms3` | M423 · MS3 | number | – | – | – | get, set |
+| `racks/m423/level3_db` | M423 · LEVEL3 DB | number | – | – | – | get, set |
+| `racks/m423/ms4` | M423 · MS4 | number | – | – | – | get, set |
+| `racks/m423/level4_db` | M423 · LEVEL4 DB | number | – | – | – | get, set |
+| `racks/m423/pre_gain_db` | M423 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m423/pre_drive` | M423 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m423/out_drive` | M423 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m423/out_db` | M423 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-m423`](https://github.com/WardBeckSystems/Long-Delay.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const TAPS: usize = 4` | The most taps. |
+| `const MAX_MS: f64 = 60_000.0` | The longest delay, ms. |
+| `const OFF_DB: f64 = -60.0` | A tap at or below this level is off, dB. |
+| `const MAX_DB: f64 = 6.0` | The highest tap level, dB. |
+| `const SOUND_20C: f64 = 343.0` | The speed of sound at 20 °C, m/s. |
+| `const DUMP_SPEED: f64 = 0.02` | The delay gained per second of a rebuild, s/s (the read 2 % slower than the write). |
+| `fn sound_speed(t: f64) -> f64` | Gives the speed of sound at `t` °C, m/s. |
+| `fn lagrange(mu: f64) -> [f64; 4]` | Gives the four 3rd-order Lagrange weights for reading `mu` (0 … 3) samples after the first of four. |
+| `struct LongDelay` | The M423: the taps, the ring of every channel and the write count. |
+| `fn new() -> LongDelay` (`LongDelay`) | Tap 1 at 100 ms and 0 dB, the others OFF; 20 °C; IN. |
+| `fn rebuilding(&self) -> bool` (`LongDelay`) | Gives true while a tap is below its time (after a DUMP). |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`LongDelay`) | Runs one block: each channel written into its ring, then the taps read back between the samples and summed. |
+| `fn settings(&self) -> Value` (`LongDelay`) | Gives the settings. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`LongDelay`) | Changes settings; all checked first (a bad value changes nothing). |
+| `fn meters(&self) -> Value` (`LongDelay`) | Gives the meters. |
+
+Insert id: `M423`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `rebuild`, `now`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `m423(id)` | [web/M423.ts](web/M423.ts) | Makes an M423 face with id `id`. |
+| `const LONG_DELAY_FACES` | [web/index.ts](web/index.ts) | All the faces of the LONG DELAY bucket, in bucket order. |
+| `class LongDelayView` | [web/index.ts](web/index.ts) | The LONG DELAY view. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `sel`, `ms`, `level_db`, `temp_c`, `dump`, `insert`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-key`, `data-ir-kind`, `data-ir-max`, `data-ir-min`, `data-ir-mod`, `data-ir-step`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-m423 = { git = "https://github.com/WardBeckSystems/Long-Delay.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! Delays one click by 500.01 ms (a place between two samples), on one channel, with no Tap.
+use serde_json::json;
+use wbs_m423::LongDelay;
+
+fn main() {
+    let mut delay = LongDelay::new();
+    delay.set(json!({"ms": 500.01}).as_object().unwrap()).expect("good settings");
+    let mut sound = vec![0.0f32; 48_000];
+    sound[0] = 1.0; // the click
+    delay.process(48_000, &mut [&mut sound]);
+    let at = (0..sound.len()).max_by(|a, b| sound[*a].abs().total_cmp(&sound[*b].abs())).unwrap();
+    assert_eq!(at, 24_000);
+    println!("the click comes out at sample {at}: {} m away", delay.settings()["metres"]);
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
 ## Reuse it
+
+<!-- made:reuse -->
+- **As a face**: the XTM mounts this repo as `Long-Delay.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
+
+  ```ts
+  mountLazy(longdelayStageEl, () => import('../Long-Delay.WBSps.ca/web'), (m, el) => new m.LongDelayView(el).build());
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
 
 - **As a crate:** `wbs-m423` needs only `serde_json`, no Tap and no sound card: `LongDelay::new`, `set`, `process`,
   `settings`, `meters`. `rust/examples/use_it.rs` delays one click by half a second and about half a sample.
 - **As an insert:** Ward-Beck-Plugin-Core carries it as `M423`, for the Tap and for a web page (WebAssembly).
 - **As a face:** `m423(id)` in `web/M423.ts` is the panel as data; `LongDelayView` in `web/index.ts` draws ten.
 - It has no VST3 or CLAP plugin yet.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Long-Delay.WBSps.ca
+```
+<!-- /made:test -->
 
 ## Files
 
@@ -64,6 +286,6 @@ hours on disk. Output flow `<source>.Delayed`.
 insert `M423`; the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it
 (`apps/racks`, `/api/racks`), where this repo is also mounted at `modules/Long-Delay.WBSps.ca`.
 
-Test procedure and link check: [TEST.md](TEST.md).
+## Licence
 
 Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).

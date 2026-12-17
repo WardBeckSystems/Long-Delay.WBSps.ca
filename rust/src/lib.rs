@@ -2,7 +2,7 @@
 //! M423 Long Delay (DSP audit 2026-12-13, issue XTM.WBSps.ca#128; was DLY-60): stadium delay towers set in metres or
 //! feet, the fractional alignment of two microphones, a programme delay up to 60 s with DUMP for a call-in show.
 //!
-//! The DLY-1K (Plugin-Core `inserts/src/delay.rs`) grown up: up to four taps, each 0 … 60 s and LEVEL (−60 dB = OFF …
+//! The M423K (Plugin-Core `inserts/src/delay.rs`) grown up: up to four taps, each 0 … 60 s and LEVEL (−60 dB = OFF …
 //! +6 dB), summed; each tap read between the samples by a 3rd-order Lagrange interpolator (four samples, exact at whole
 //! samples), so 0.5 sample is 0.5 sample. The ring is in memory, as long as the longest tap needs (the CLD keeps the
 //! hours on disk; a minute fits in memory: 60 s × 48 kHz × 4 B = 11 MB a channel).
@@ -13,7 +13,7 @@
 //! DUMP (an action): every tap's delay drops by the shortest tap's at once, within the block (the shortest goes to 0:
 //! what was held back is gone, the caller's words never aired); then the delay rebuilds, the read 2 % slower than the
 //! write (DUMP_SPEED: 0.02 s more delay each second) until each tap is back at its time; the REBUILD lamp is lit till
-//! then. A change of TIME outside a rebuild jumps, as the DLY-1K's.
+//! then. A change of TIME outside a rebuild jumps, as the M423K's.
 //!
 //! Settings: `insert`, `sel` (the tap the TIME / LEVEL keys work on, 1 … 4), `ms` and `level_db` (the selected tap's),
 //! `ms1` … `ms4`, `level1_db` … `level4_db` (every tap's, for a save), `temp_c` (−20 … 50), `dump` (an action),
@@ -100,7 +100,7 @@ fn flag(k: &str, v: &Value) -> Result<bool, String> {
 }
 
 impl LongDelay {
-    /// Tap 1 at 100 ms and 0 dB, the others OFF; 20 °C; IN. Why: the DLY-1K's default, one tap.
+    /// Tap 1 at 100 ms and 0 dB, the others OFF; 20 °C; IN. Why: the M423K's default, one tap.
     pub fn new() -> LongDelay {
         let off = Tap { ms: 0.0, level_db: OFF_DB, now: 0.0 };
         LongDelay { insert: true, taps: [Tap { ms: 100.0, level_db: 0.0, now: -1.0 }, off, off, off], sel: 1, temp_c: 20.0, rate: 0, rings: Vec::new(), mask: 0, w: 0, dump: false }

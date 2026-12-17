@@ -6,7 +6,7 @@
 | **M423 Long Delay** | FOUR DELAYS OF UP TO 60 SECONDS | [#longdelay](https://xtm.wbsps.ca/#longdelay) | new module | [wbs-m423](https://github.com/WardBeckSystems/M423-Long-Delay.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB bucket's DLY-1K): up to four taps
+The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB bucket's M423K): up to four taps
 of 0 … 60 s on any flow, read between the samples, with the distance at a temperature and DUMP for a call-in show. A
 bucket of ten. New in 2026|59 (DSP audit of 2026-12-13, [issue #128](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/128);
 was DLY-60), numbered in the M42x range.
@@ -74,7 +74,7 @@ delayed sound is the flow `<source>.Delayed`: pick it in the router.
 
 **DUMP.** All taps drop by the shortest tap's delay within the block: what was held back is never aired. Then the delay
 rebuilds with the read 2 % slower than the write (0.02 s more delay each second; a 10 s programme delay is back in
-about 8 min), the REBUILD lamp lit till then. A change of TIME outside a rebuild jumps, as the DLY-1K's.
+about 8 min), the REBUILD lamp lit till then. A change of TIME outside a rebuild jumps, as the M423K's.
 
 The ring is in memory and only as long as the longest tap (11 MB a channel for a minute at 48 kHz); the CLD keeps the
 hours on disk. Output flow `<source>.Delayed`.

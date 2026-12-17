@@ -1,6 +1,6 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the M423 Long Delay (DSP audit 2026-12-13, issue #128; was DLY-60): the DLY-1K grown up, four taps of
+ * The face of the M423 Long Delay (DSP audit 2026-12-13, issue #128; was DLY-60): the M423K grown up, four taps of
  * 0 … 60 s, fractional, the distance at a temperature, DUMP for a call-in show.
  *
  *   ◄ TAP 1 ►   which tap the keys below work on        1234.56 ms   its time      59244.0 SMP   in samples
@@ -15,7 +15,7 @@ import type { InsertFace, Panel, Setting } from '../../src/modules/insert-rack';
 import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 
-/** The width of the panel, its centre and its two columns, mm. Why: one module wide, as the DLY-1K. */
+/** The width of the panel, its centre and its two columns, mm. Why: one module wide, as the M423K. */
 const W = 55.49, C = W / 2, L = 15, R = 40.5;
 
 /** The M423 panel. Why: the faces are data (src/modules/insert-face.ts). */

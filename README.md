@@ -39,13 +39,12 @@ Hold the model number M423 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#longdelay](https://xtm.wbsps.ca/#longdelay). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. TURN TIME to set the delay.
-4. PUSH ► to go to the next TAP.
-5. TURN LEVEL up to hear that TAP.
-6. PUSH DUMP to drop the delay at once.
-7. WATCH REBUILD. Dark means the delay is back.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. TURN TIME to set the delay.
+5. PUSH DUMP to drop the delay at once.
+6. WATCH REBUILD. Dark means the delay is back.
 <!-- /made:use -->
 
 In the XTM, open EFFECTS → LONG DELAY. Push the screw below a module, pick a source at RECEIVER, and turn TIME. The

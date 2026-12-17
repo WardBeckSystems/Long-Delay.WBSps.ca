@@ -11,11 +11,10 @@
       "engine": { "plugin": "racks", "device": "M423.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "TURN TIME to set the delay.",
-        "PUSH ► to go to the next TAP.",
-        "TURN LEVEL up to hear that TAP.",
         "PUSH DUMP to drop the delay at once.",
         "WATCH REBUILD. Dark means the delay is back."
       ]

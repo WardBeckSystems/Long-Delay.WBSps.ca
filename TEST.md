@@ -2,7 +2,8 @@
 
 ## Automated
 
-DSP, in the Audio Tap's workspace (where this repo is `modules/Long-Delay.WBSps.ca`): `cargo test -p wbs-m423`.
+DSP, in `rust/` of this repo, in a checkout of its own or the XTM's (the Audio Tap's workspace does not list the crate,
+so `-p wbs-m423` does not find it there): `cargo test`.
 Known answers (48 kHz):
 
 - **lagrange_weights_are_the_analytic_ones**: at mu 1.5 −1/16, 9/16, 9/16, −1/16; at 0.5 5/16, 15/16, −5/16, 1/16;

@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M423",
+      "name": "Long Delay",
+      "does": "FOUR DELAYS OF UP TO 60 SECONDS",
+      "view": "longdelay",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Long-Delay.WBSps.ca", "path": "rust/src", "crate": "wbs-m423" },
+      "engine": { "plugin": "racks", "device": "M423.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "TURN TIME to set the delay.",
+        "PUSH ► to go to the next TAP.",
+        "TURN LEVEL up to hear that TAP.",
+        "PUSH DUMP to drop the delay at once.",
+        "WATCH REBUILD. Dark means the delay is back."
+      ]
+    }
+  ]
+}

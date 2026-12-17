@@ -8,6 +8,17 @@ was DLY-60), numbered in the M42x range.
 Purpose on a job: stadium delay towers set in metres or feet, the fractional alignment of two microphones, a programme
 delay up to 60 s with DUMP.
 
+## How to use
+
+In the XTM, open EFFECTS → LONG DELAY. Push the screw below a module, pick a source at RECEIVER, and turn TIME. The
+delayed sound is the flow `<source>.Delayed`: pick it in the router.
+
+- **A delay tower:** set TEMP to the air temperature, then turn TIME until the line reads the distance in metres or feet.
+- **A call-in show:** set TIME to 7 … 10 s. DUMP drops what was said; REBUILD stays lit until the delay is back.
+- **More echoes:** go to TAP 2, 3 or 4 and turn its LEVEL up from OFF.
+
+## Controls
+
 | Control | |
 |---|---|
 | ◄ TAP n ► | the tap the keys work on, 1 … 4 (OFF when its level is) |
@@ -30,11 +41,21 @@ about 8 min), the REBUILD lamp lit till then. A change of TIME outside a rebuild
 The ring is in memory and only as long as the longest tap (11 MB a channel for a minute at 48 kHz); the CLD keeps the
 hours on disk. Output flow `<source>.Delayed`.
 
+## Reuse it
+
+- **As a crate:** `wbs-m423` needs only `serde_json`, no Tap and no sound card: `LongDelay::new`, `set`, `process`,
+  `settings`, `meters`. `rust/examples/use_it.rs` delays one click by half a second and about half a sample.
+- **As an insert:** Ward-Beck-Plugin-Core carries it as `M423`, for the Tap and for a web page (WebAssembly).
+- **As a face:** `m423(id)` in `web/M423.ts` is the panel as data; `LongDelayView` in `web/index.ts` draws ten.
+- It has no VST3 or CLAP plugin yet.
+
 ## Files
 
 | Path | |
 |---|---|
 | [rust/src/lib.rs](rust/src/lib.rs) | `wbs-m423`: the Lagrange weights, the DSP (`LongDelay`) and its known-answer tests |
+| [rust/examples/use_it.rs](rust/examples/use_it.rs) | a small program that uses the DSP |
+| [module.json](module.json) | the card of the module: its board, its guide and the checks read it |
 | [web/M423.ts](web/M423.ts) | the face, as data for the XTM's `src/modules/insert-rack.ts` |
 | [web/index.ts](web/index.ts) | the bucket of ten (`LONG_DELAY_FACES`, `LongDelayView`) |
 | [web/long-delay.css](web/long-delay.css) | the tap picker, fine keys, distance line |

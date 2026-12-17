@@ -39,8 +39,8 @@ Hold the model number M423 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#longdelay](https://xtm.wbsps.ca/#longdelay). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. TURN TIME to set the delay.
 4. PUSH ► to go to the next TAP.
 5. TURN LEVEL up to hear that TAP.

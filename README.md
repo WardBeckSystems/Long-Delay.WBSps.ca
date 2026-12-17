@@ -1,9 +1,9 @@
-# Long-Delay.WBSps.ca
+# M423-Long-Delay.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M423 Long Delay** | FOUR DELAYS OF UP TO 60 SECONDS | [#longdelay](https://xtm.wbsps.ca/#longdelay) | new module | [wbs-m423](https://github.com/WardBeckSystems/Long-Delay.WBSps.ca/tree/main/rust/src) |
+| **M423 Long Delay** | FOUR DELAYS OF UP TO 60 SECONDS | [#longdelay](https://xtm.wbsps.ca/#longdelay) | new module | [wbs-m423](https://github.com/WardBeckSystems/M423-Long-Delay.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 The **M423 Long Delay** of the Ward-Beck XTM (EFFECTS → LONG DELAY, beside the REVERB bucket's DLY-1K): up to four taps
@@ -176,7 +176,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-m423`](https://github.com/WardBeckSystems/Long-Delay.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-m423`](https://github.com/WardBeckSystems/M423-Long-Delay.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -218,7 +218,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-m423 = { git = "https://github.com/WardBeckSystems/Long-Delay.WBSps.ca" }
+wbs-m423 = { git = "https://github.com/WardBeckSystems/M423-Long-Delay.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):

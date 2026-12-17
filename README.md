@@ -86,7 +86,7 @@ hours on disk. Output flow `<source>.Delayed`.
 | M423 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M423 | out | `wbs-rack-m423`, named `<source>.Delayed` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m423/ms` is `GetRacksM423Ms` and `SetRacksM423Ms`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m423/ms` is `GetRacksM423Ms` and `SetRacksM423Ms`; by OSC, the address `/racks/m423/ms`.
 <!-- /made:io -->
 
 ## API
